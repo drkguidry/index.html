@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASW Code of Ethics — Interactive Study Guide</title>
+
+<!-- Embedded CSS (no external frameworks needed) -->
+<style>
+  :root{
+    --bg:#0b1020; --panel:#121a33; --ink:#e7ecf7; --muted:#9fb0d3;
+    --accent:#6cc0ff; --accent-2:#9cffac; --warn:#ffd166;
+    --ok:#6ee7b7; --bad:#fca5a5; --link:#93c5fd; --chip:#1b2547;
+    --card:#0f1530; --border:#2b3866; --focus:#c084fc;
+  }
+  html,body{height:100%}
+  body{
+    margin:0; font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+    color:var(--ink); background:linear-gradient(180deg,#0a0f1e 0%, #0d1430 100%) fixed;
+  }
+  .wrap{max-width:1100px; margin:auto; padding:28px 18px 60px}
+  header{
+    position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(8px);
+    background-color:rgba(11,16,32,.78); border-bottom:1px solid var(--border);
+  }
+  header .bar{max-width:1100px; margin:auto; padding:14px 18px; display:grid; gap:12px;
+    grid-template-columns: 1fr minmax(280px, 420px); align-items:center;}
+  h1{margin:0; font-size:clamp(1.2rem, 1.4rem + 1vw, 2rem); letter-spacing:.3px}
+  .search{
+    display:flex; align-items:center; gap:8px; background:var(--panel);
+    border:1px solid var(--border); padding:8px 12px; border-radius:12px;
+  }
+  .search input{
+    all:unset; flex:1; color:var(--ink);
+  }
+  .pillbar{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+  .pill{
+    user-select:none; padding:6px 10px; border-radius:999px; background:var(--chip);
+    color:var(--muted); border:1px solid var(--border); cursor:pointer; font-size:.85rem;
+  }
+  .pill.active{outline:2px solid var(--focus); color:var(--ink)}
+  .grid{display:grid; gap:14px; grid-template-columns: 1fr}
+  @media (min-width:900px){ .grid{grid-template-columns: 260px 1fr} }
+
+  nav.toc{
+    position:sticky; top:80px; align-self:start; background:var(--panel);
+    border:1px solid var(--border); border-radius:16px; padding:14px;
+  }
+  nav.toc h3{margin:6px 8px 8px; font-size:.95rem; color:var(--muted)}
+  nav.toc a{
+    display:block; padding:8px 10px; border-radius:10px; color:var(--link); text-decoration:none;
+  }
+  nav.toc a:hover, nav.toc a:focus{background:#10173a; outline:none}
+  .hint{font-size:.85rem; color:var(--muted); margin:8px 0 0 8px}
+
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:18px;
+    padding:18px; box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  .card h2{margin:.2rem 0 0.6rem; font-size:1.3rem}
+  .meta{font-size:.85rem; color:var(--muted); margin-bottom:8px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 2px}
+  .chip{background:#0c1330; border:1px solid var(--border); color:var(--muted);
+        padding:4px 8px; border-radius:999px; font-size:.78rem}
+  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+        background:#091028; border:1px solid #1e2a55; padding:2px 6px; border-radius:6px}
+
+  /* Accordion */
+  .acc{border-top:1px dashed #2b3866; margin-top:8px}
+  .acc button{
+    all:unset; display:flex; width:100%; gap:10px; align-items:center;
+    cursor:pointer; padding:12px 4px; color:var(--ink)
+  }
+  .acc button .caret{
+    transition:transform .25s ease; width:10px; height:10px; margin-right:4px;
+    border-right:2px solid var(--muted); border-bottom:2px solid var(--muted); transform:rotate(-45deg)
+  }
+  .acc button[aria-expanded="true"] .caret{transform:rotate(45deg)}
+  .acc .panel{display:grid; grid-template-rows:0fr; transition:grid-template-rows .28s ease}
+  .acc .panel[data-open="true"]{grid-template-rows:1fr}
+  .acc .inner{overflow:hidden}
+  .acc .panel .box{padding:6px 0 14px}
+
+  /* Utility */
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)} .accent{color:var(--accent)}
+  .btn{
+    display:inline-flex; gap:8px; align-items:center; font-weight:600; letter-spacing:.2px;
+    background:#102047; border:1px solid var(--border); color:var(--ink);
+    padding:10px 12px; border-radius:12px; cursor:pointer;
+  }
+  .btn:hover{background:#0f1a3a}
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+
+  /* Quiz modal */
+  dialog{border:none; border-radius:16px; padding:0; width:min(720px, 92vw)}
+  dialog::backdrop{background:rgba(3,6,20,.55)}
+  .modal{background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px}
+  .q{padding:12px; border-radius:12px; background:#0e1633; border:1px solid var(--border); margin-bottom:12px}
+  .q h4{margin:.2rem 0 .4rem}
+  .small{font-size:.9rem; color:var(--muted)}
+  .foot{display:flex; justify-content:space-between; align-items:center; margin-top:8px}
+  .note{font-size:.8rem; color:var(--muted)}
+  .cite{font-size:.8rem; color:var(--muted); margin-top:14px}
+  .tag{background:#0c1330; padding:2px 6px; border:1px solid var(--border); border-radius:8px; font-size:.72rem}
+  .highlight{background:linear-gradient(90deg, rgba(108,192,255,.15), rgba(156,255,172,.08)); padding:2px 6px; border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1>NASW Code of Ethics — Interactive Study Guide</h1>
+    <label class="search" aria-label="Search terms and sections">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3M5 11a6 6 0 1 0 12 0 6 6 0 0 0-12 0Z" stroke="#9fb0d3" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search: PAUSE, confidentiality, 1.03 informed consent…" />
+    </label>
+  </div>
+  <div class="bar" style="padding-top:0;">
+    <div class="pillbar" aria-label="Quick filters">
+      <button class="pill" data-filter="values">Core Values</button>
+      <button class="pill" data-filter="mnemonics">Mnemonics</button>
+      <button class="pill" data-filter="standards">Standards 1–6</button>
+      <button class="pill" data-filter="scenarios">Field Scenarios</button>
+      <button class="pill" data-filter="dosdonts">Do / Don’t</button>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn" id="openQuiz" title="Check your understanding">📝 Quick Quiz</button>
+      <button class="btn" id="printBtn" title="Print or save PDF">🖨️ Print/PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap grid" id="content">
+
+  <!-- TOC -->
+  <nav class="toc card" aria-label="Table of contents">
+    <h3>On this page</h3>
+    <a href="#map">The Map of the Code</a>
+    <a href="#values">Six Core Values</a>
+    <a href="#mnemonics">Fast Decision Mnemonics</a>
+    <a href="#standards">Ethical Standards (Sections 1–6)</a>
+    <a href="#scenarios">Real-Life Field Scenarios</a>
+    <a href="#recap">One-Page Recap</a>
+    <p class="hint">Tip: Use <span class="kbd">Ctrl</span>+<span class="kbd">F</span> to jump to any keyword.</p>
+  </nav>
+
+  <!-- RIGHT COLUMN CONTENT -->
+  <section class="stack">
+
+    <!-- MAP -->
+    <article id="map" class="card" data-tags="map overview structure purpose preamble standards principles">
+      <div class="meta">Structure · Preamble · Purpose · Principles · Standards</div>
+      <h2>1) The Map of the Code (what lives where)</h2>
+      <div class="chips">
+        <span class="chip">Preamble = why we exist</span>
+        <span class="chip">Purpose = what the Code is for</span>
+        <span class="chip">Ethical Principles = 6 values</span>
+        <span class="chip">Ethical Standards = rules 1–6</span>
+      </div>
+      <div class="acc">
+        <button aria-expanded="false">
+          <span class="caret" aria-hidden="true"></span><strong>Plain-English bottom line</strong>
+        </button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          The Code is your compass, not a vending machine. Use judgment. Consult. Document.
+        </div></div></div>
+      </div>
+      <p class="note">Source: Adapted to plain language for study and teaching.</p>
+    </article>
+
+    <!-- VALUES -->
+    <article id="values" class="card" data-tags="values service social justice dignity worth human relationships integrity competence mnemonic">
+      <div class="meta">Ethical Principles · Core Values</div>
+      <h2>2) Six Core Values (with sticky mnemonic)</h2>
+      <p><span class="highlight">Mnemonic:</span> <strong>Some Social Dogs Hug In Class</strong></p>
+      <div class="chips">
+        <span class="chip">Service</span>
+        <span class="chip">Social Justice</span>
+        <span class="chip">Dignity &amp; Worth of the Person</span>
+        <span class="chip">Importance of Human Relationships</span>
+        <span class="chip">Integrity</span>
+        <span class="chip">Competence</span>
+      </div>
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>Plain-English meaning</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          <ul>
+            <li><strong>Serve people first.</strong></li>
+            <li><strong>Fight unfairness.</strong></li>
+            <li><strong>Respect each person.</strong></li>
+            <li><strong>Relationships heal.</strong></li>
+            <li><strong>Be trustworthy.</strong></li>
+            <li><strong>Know your limits and keep learning.</strong></li>
+          </ul>
+        </div></div></div>
+      </div>
+    </article>
+
+    <!-- MNEMONICS -->
+    <article id="mnemonics" class="card" data-tags="mnemonics pause clear facts end-it learn tech hacs documentation termination cultural humility confidentiality informed consent telehealth">
+      <div class="meta">Fast decision helpers</div>
+      <h2>3) Fast Decision Mnemonics</h2>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>PAUSE</strong> — Pause · Ask/consult · Use Code &amp; law · Safety first · Explain &amp; document</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Use when you feel a “tug” — it keeps you ethical under pressure.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>CLEAR</strong> (Informed Consent 1.03) — Consent · Limits · Expectations/costs · Alternatives · Right to stop</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Check comprehension. For telehealth, verify identity/location, and note consent.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>H.A.C.S.</strong> (Confidentiality exceptions 1.07) — Harm · Abuse reports · Court order · Supervision (minimum necessary)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Disclose only what’s required; protect the rest.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>TECH</strong> (Tele-/e-practice) — Fit &amp; verify · Explain policies · Consent to record/search · Harden security</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Applies to texting, email, portals, video. Document each step.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>FACTS</strong> (Records 3.04) — Factual · Accurate · Complete · Timely · Secure</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Write like a colleague (or judge) will read it tomorrow.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>END-IT</strong> (Endings 1.15–1.17) — Evaluate · Notify · Document · Introduce handoff · Transfer records</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Plan endings; avoid abandonment; warm handoffs.</div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>LEARN</strong> (Cultural Humility 1.05) — Listen · Examine bias · Ask not assume · Respect client expertise · Never stop learning</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">Culture is dynamic; humility beats certainty.</div></div></div>
+      </div>
+    </article>
+
+    <!-- STANDARDS -->
+    <article id="standards" class="card" data-tags="standards section 1 2 3 4 5 6 clients colleagues practice settings professionalism research public">
+      <div class="meta">Sections 1–6 · Plain-English anchors</div>
+      <h2>4) The Standards — Section-by-Section</h2>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>§1 Responsibilities to Clients (1.01–1.17)</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          <ul>
+            <li><strong>Commitment (1.01):</strong> Client well-being first—unless law or serious safety overrides.</li>
+            <li><strong>Self-Determination (1.02):</strong> Support choice; limit only for serious, foreseeable, imminent risk.</li>
+            <li><strong>Informed Consent (1.03):</strong> Clear words, check understanding; cover tech; verify identity/location for telehealth; consent to record/search.</li>
+            <li><strong>Competence (1.04):</strong> Practice within training; get supervision for new methods.</li>
+            <li><strong>Cultural Humility (1.05):</strong> Know culture; self-reflect; act against oppression.</li>
+            <li><strong>Conflicts (1.06):</strong> Avoid dual roles; set boundaries; don’t mix personal tech with clients.</li>
+            <li><strong>Privacy &amp; Confidentiality (1.07):</strong> Keep info private; disclose minimum when required; secure records; have breach plan.</li>
+            <li><strong>Access to Records (1.08):</strong> Allow access with support; limit only to prevent serious harm.</li>
+            <li><strong>Sexual Relationships (1.09):</strong> Never with current clients; avoid with related others; former clients — the burden is on you.</li>
+            <li><strong>Physical Contact (1.10):</strong> Touch only when clinically appropriate; set boundaries.</li>
+            <li><strong>Sexual Harassment (1.11):</strong> Prohibited.</li>
+            <li><strong>Derogatory Language (1.12):</strong> Use respectful, accurate language.</li>
+            <li><strong>Payment (1.13):</strong> Fair fees; barter rare and documented; no side fees where agency covers care.</li>
+            <li><strong>Clients Lacking Capacity (1.14):</strong> Safeguard rights and interests.</li>
+            <li><strong>Interruption (1.15):</strong> Plan for outages, illness, moves, death.</li>
+            <li><strong>Referral (1.16):</strong> Refer when others can serve better; smooth transfer; no pay-for-referral.</li>
+            <li><strong>Termination (1.17):</strong> End when services aren’t needed; don’t abandon; warm handoff.</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>§2 Responsibilities to Colleagues (2.01–2.10)</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Respect; keep colleague-shared info private; contribute in teams; handle disputes ethically; seek consultation (minimum necessary); no sexual relationships with supervisees/students; no harassment; address impairment, incompetence, and unethical conduct through appropriate channels.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>§3 Practice Settings (3.01–3.10)</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Supervision/consultation skills and boundaries; teach within competence; fair evaluations; accurate, timely client records; honest billing; minimize transfer disruption; advocate resources; ensure ethical climate; continuing education; honor employer commitments while protecting ethics; weigh client impact in labor disputes.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>§4 Social Workers as Professionals (4.01–4.08)</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Stay current; no discrimination; mind private conduct; no dishonesty/fraud; address personal impairment; don’t misrepresent credentials; no improper solicitation; acknowledge credit.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span><strong>§5 Responsibilities to the Profession</strong> &amp; <strong>§6 Responsibilities to the Broader Society</strong></button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          <p><strong>Integrity of the Profession (5.01):</strong> Uphold standards; contribute to the field.</p>
+          <p><strong>Evaluation &amp; Research (5.02):</strong> Consent; minimize risk; protect data; report honestly.</p>
+          <p><strong>Social Welfare (6.01):</strong> Promote conditions that meet basic needs.</p>
+          <p><strong>Public Participation (6.02):</strong> Help people shape policy.</p>
+          <p><strong>Public Emergencies (6.03):</strong> Show up, serve as able.</p>
+          <p><strong>Social &amp; Political Action (6.04):</strong> Advocate for equity; oppose exploitation and discrimination.</p>
+        </div></div></div>
+      </div>
+    </article>
+
+    <!-- SCENARIOS -->
+    <article id="scenarios" class="card" data-tags="scenarios safety telehealth subpoena boundaries gifts records termination impairment competence">
+      <div class="meta">Say/do scripts · Quick references</div>
+      <h2>5) Real-Life Field Scenarios</h2>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Teen discloses plan to self-harm tonight (1.02, 1.07)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Use <strong>PAUSE</strong>. <span class="ok">Safety first</span>. Explain limits of confidentiality; involve supervisor; follow crisis protocol; document.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Telehealth intake (1.03)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Verify identity/location; assess telehealth fit; review tech limits; obtain and note consent (including recording/search).
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Facebook friend request from client (1.06)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Decline kindly; explain boundaries and risks; offer proper channels; document.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Court subpoena (1.07(j))</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Notify supervisor/legal; disclose minimum necessary; request limits or seal if harm risk; document steps.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Attracted to a client (1.09)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Own it; seek supervision; adjust assignment if needed; <span class="bad">no relationships now or later</span>.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Colleague appears impaired (2.08)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Consult/approach if safe; help them seek help; if risk continues, escalate through formal channels.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Client requests record access (1.08)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Provide reasonable access; help interpret; limit only to prevent serious harm; document rationale.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Gift on desk (1.06, 1.13)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Check policy; if acceptance clouds judgment or sets precedent, decline with thanks; if harmless and allowed, document context.
+        </div></div></div>
+      </div>
+
+      <div class="acc">
+        <button aria-expanded="false"><span class="caret"></span>Leaving your placement (1.15–1.17)</button>
+        <div class="panel" data-open="false"><div class="inner"><div class="box">
+          Give notice; plan transitions; warm handoff; summarize progress/next steps; secure record transfer.
+        </div></div></div>
+      </div>
+
+      <p class="note"><strong>Boundaries (plain rules):</strong> No romance. No secret texting. No friend requests. No cash side-deals. Careful with touch. When in doubt: keep the wall. (1.06–1.11)</p>
+      <p class="note"><strong>Self-care (not optional):</strong> Sleep. Supervision. Debrief. Say “I need help.” You are part of public safety; care for the tool.</p>
+    </article>
+
+    <!-- RECAP -->
+    <article id="recap" class="card" data-tags="recap summary do dont ethics courage documentation safety">
+      <div class="meta">Say it out loud to your class</div>
+      <h2>6) One-Page Recap</h2>
+      <p>
+        Serve. Seek justice. Honor dignity. Build relationships. Be honest. Stay competent.
+        Keep secrets safe. Name the limits. Choose courage over comfort. When stuck,
+        <span class="highlight">PAUSE</span>. Ask. Use the Code. Put safety first. Explain and document.
+      </p>
+      <div class="row" style="margin-top:10px">
+        <div class="card" style="background:#0e1533; border-color:#24305d; flex:1; min-width:260px">
+          <h3 style="margin-top:0">Do</h3>
+          <ul>
+            <li>Tell clients what to expect.</li>
+            <li>Protect privacy like it’s your job—because it is.</li>
+            <li>Fight discrimination wherever it hides.</li>
+            <li>Ask for supervision; pros do, too.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:#0e1533; border-color:#24305d; flex:1; min-width:260px">
+          <h3 style="margin-top:0">Don’t</h3>
+          <ul>
+            <li>Don’t date clients. Not now. Not later.</li>
+            <li>Don’t bad-mouth colleagues; address or report properly.</li>
+            <li>Don’t let policy bulldoze your ethics; escalate respectfully.</li>
+            <li>Don’t “wing” telehealth; follow the steps.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cite">Content adapted from the attached summary. :contentReference[oaicite:0]{index=0}</p>
+    </article>
+
+  </section>
+</main>
+
+<!-- Quiz Modal -->
+<dialog id="quiz">
+  <form method="dialog" class="modal">
+    <header class="row" style="justify-content:space-between; align-items:center">
+      <h3 style="margin:.2rem 0">Quick Quiz — NASW Ethics</h3>
+      <button class="btn" value="cancel">✖ Close</button>
+    </header>
+    <div class="small" style="margin:-2px 0 8px">Select the best answer (answers shown after Submit).</div>
+
+    <div class="q" data-answer="b">
+      <h4>1) Which mnemonic best guides an in-the-moment ethical response?</h4>
+      <label><input type="radio" name="q1" value="a"> TECH</label><br/>
+      <label><input type="radio" name="q1" value="b"> PAUSE</label><br/>
+      <label><input type="radio" name="q1" value="c"> FACTS</label>
+      <div class="small key" hidden>Answer: <strong>PAUSE</strong> — Pause; Ask/consult; Use the Code &amp; law; Safety first; Explain &amp; document.</div>
+    </div>
+
+    <div class="q" data-answer="c">
+      <h4>2) A client requests their record. What’s correct under §1.08?</h4>
+      <label><input type="radio" name="q2" value="a"> Deny to protect your notes</label><br/>
+      <label><input type="radio" name="q2" value="b"> Provide only if a judge orders it</label><br/>
+      <label><input type="radio" name="q2" value="c"> Provide reasonable access; limit only to prevent serious harm; document</label>
+      <div class="small key" hidden>Answer: <strong>Provide access with support; limit only to prevent serious harm; document.</strong></div>
+    </div>
+
+    <div class="q" data-answer="a">
+      <h4>3) CLEAR covers which element first during informed consent?</h4>
+      <label><input type="radio" name="q3" value="a"> Consent</label><br/>
+      <label><input type="radio" name="q3" value="b"> Costs after services</label><br/>
+      <label><input type="radio" name="q3" value="c"> Court orders</label>
+      <div class="small key" hidden>Answer: <strong>Consent</strong> — then limits, expectations/costs, alternatives, right to stop.</div>
+    </div>
+
+    <div class="q" data-answer="b">
+      <h4>4) Which is a plain boundary rule from 1.06–1.11?</h4>
+      <label><input type="radio" name="q4" value="a"> Accept friend requests if helpful</label><br/>
+      <label><input type="radio" name="q4" value="b"> No romance with clients (now or later)</label><br/>
+      <label><input type="radio" name="q4" value="c"> Cash side-deals are fine if documented</label>
+      <div class="small key" hidden>Answer: <strong>No romance with clients, now or later.</strong></div>
+    </div>
+
+    <div class="foot">
+      <button class="btn" id="submitQuiz" type="button">✅ Submit</button>
+      <div class="note">Scored feedback appears below each item.</div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Embedded JavaScript -->
+<script>
+  // Accordion logic
+  document.querySelectorAll('.acc button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const panel = btn.parentElement.querySelector('.panel');
+      const open = panel.getAttribute('data-open') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      panel.setAttribute('data-open', String(!open));
+    });
+  });
+
+  // Search filter
+  const search = document.getElementById('search');
+  const articles = [...document.querySelectorAll('article')];
+  function applyFilter(term){
+    const t = term.trim().toLowerCase();
+    articles.forEach(a=>{
+      const hay = (a.textContent + ' ' + (a.dataset.tags||'')).toLowerCase();
+      a.style.display = hay.includes(t) ? '' : 'none';
+    });
+  }
+  search.addEventListener('input', e=>applyFilter(e.target.value));
+
+  // Pill quick-filters
+  document.querySelectorAll('.pill').forEach(p=>{
+    p.addEventListener('click', ()=>{
+      document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+      p.classList.add('active');
+      const key = p.dataset.filter;
+      if(!key){ applyFilter(''); return; }
+      applyFilter(key);
+    });
+  });
+
+  // Print/PDF
+  document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+
+  // Quiz
+  const dlg = document.getElementById('quiz');
+  document.getElementById('openQuiz').addEventListener('click', ()=>dlg.showModal());
+  document.getElementById('submitQuiz').addEventListener('click', ()=>{
+    let score = 0, total = 0;
+    dlg.querySelectorAll('.q').forEach((q,i)=>{
+      total++;
+      const ans = q.dataset.answer;
+      const chosen = q.querySelector('input[type=radio]:checked')?.value;
+      const key = q.querySelector('.key');
+      key.hidden = false;
+      if(chosen === ans){ score++; q.style.borderColor = '#2dd4bf'; }
+      else{ q.style.borderColor = '#f87171'; }
+    });
+    const h = document.createElement('div');
+    h.className = 'small';
+    h.style.marginTop = '8px';
+    h.textContent = `Score: ${score}/${total}`;
+    dlg.querySelector('.modal').appendChild(h);
+    // prevent stacking
+    setTimeout(()=>h.remove(), 3000);
+  });
+
+  // Accessibility: keep focus outlines visible for keyboard users
+  (function(){let usingMouse=false;
+    document.addEventListener('mousedown',()=>usingMouse=true);
+    document.addEventListener('keydown',()=>usingMouse=false);
+    document.body.classList.toggle('using-mouse', usingMouse);
+  })();
+</script>
+</body>
+</html>
